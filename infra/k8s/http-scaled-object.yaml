@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: strange-cerf-1516d29145-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-ec612a-coll-a65678b45ed047499d1e8305bc723bce/ # e.g. /infallible-naveen-... strange-cerf-1516d29145/
+  scaleTargetRef:
+    name: strange-cerf-1516d29145-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: strange-cerf-1516d29145-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
